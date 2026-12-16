@@ -18,6 +18,15 @@
   </noscript>
   <script type="module" crossorigin src="./assets/index-VxuDIaR8.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DB29JL3j.css">
+<style>
+#hint {display:none!important}
+#tree-info {margin:auto;width:min(86vw,310px);padding:20px;color:#ffe6bc;background:#17131f;border:1px solid #78654c;border-radius:16px;font:14px/1.6 system-ui}
+#tree-info::backdrop {background:#05030899}
+#tree-info form {float:right}
+#tree-info form button {background:transparent;color:inherit;border:none;padding:2px 6px}
+#tree-info .test-credit {position:static;display:block;margin:12px 0;padding:0;background:none}
+#tree-info #camera-panel {position:static;background:none;max-height:none}
+</style>
 </head>
 <body class="intro-pending">
   <canvas id="scene" aria-label="3D 星河粒子圣诞树交互画布" tabindex="0"></canvas>
@@ -29,7 +38,7 @@
     aria-label="圣诞祝福语，点击可修改"
   >Merry Christmas</h1>
 
-  <a class="test-credit" href="https://github.com/zwxll/galaxy-christmas-tree" target="_blank" rel="noopener">Mate 70 手势测试 · 原作 zwxll（抖音 Vvxxx1223）</a>
+  
 
   <div class="toolbar" role="toolbar" aria-label="圣诞树控制栏">
     <button id="btn-rotate" class="tool-btn icon-btn" title="暂停/继续旋转 (Space)" aria-label="暂停自动旋转">❚❚</button>
@@ -69,6 +78,7 @@
     <button id="btn-toolbar-landscape" class="tool-btn" type="button" hidden>横屏</button>
     <button id="btn-full" class="tool-btn" type="button" title="切换全屏 (F)" aria-label="切换全屏">全屏</button>
     <button id="btn-music-next" class="tool-btn" type="button" title="切换内置圣诞曲目 (N)" aria-label="切换下一首圣诞曲目">切歌</button>
+    <button type="button" class="tool-btn" id="tree-about">关于</button>
     <button id="btn-toolbar-hide" class="tool-btn" title="隐藏控制栏 (H)" aria-label="收起设置">收起</button>
     <div id="status" class="status">正在点亮星河…</div>
   </div>
@@ -226,7 +236,11 @@
     <div id="share-fallback" class="hidden"></div>
   </div>
 
-<aside id="camera-panel">
+<dialog id="tree-info" aria-label="关于与诊断">
+  <form method="dialog"><button aria-label="关闭">关闭</button></form>
+  <strong>星河粒子圣诞树</strong>
+  <a class="test-credit" href="https://github.com/zwxll/galaxy-christmas-tree" target="_blank" rel="noopener">原作 zwxll（抖音 Vvxxx1223）</a>
+  <aside id="camera-panel">
   <button id="cam-diag" type="button" aria-expanded="false">V3 · 摄像头诊断</button>
   <div id="cam-tools" hidden>
     <output id="cam-stats">摄像头未开启</output>
@@ -234,5 +248,9 @@
     <button id="cam-play" type="button">继续播放</button>
   </div>
 </aside>
+</dialog>
+<script>
+document.getElementById('tree-about').onclick = () => document.getElementById('tree-info').showModal();
+</script>
 </body>
 </html>
